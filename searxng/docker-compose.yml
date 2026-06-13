@@ -1,0 +1,15 @@
+# SearXNG en local. Levanta con:  docker compose up -d
+# Para en:                        docker compose down
+# Logs:                           docker compose logs -f
+
+services:
+  searxng:
+    image: searxng/searxng:latest
+    container_name: searxng
+    ports:
+      - "8888:8080"            # accesible en http://localhost:8888 (8080 lo usa keycloak)
+    volumes:
+      - ./config:/etc/searxng:rw   # monta nuestro settings.yml
+    environment:
+      - SEARXNG_BASE_URL=http://localhost:8888/
+    restart: unless-stopped

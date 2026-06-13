@@ -1,0 +1,22 @@
+# Configuración mínima de SearXNG para uso como API local.
+# Lo importante para nosotros: habilitar el formato JSON en 'search.formats'.
+
+use_default_settings: true
+
+general:
+  instance_name: "SearXNG local"
+
+server:
+  # Clave secreta única de esta instancia (generada con secrets.token_hex(32)).
+  secret_key: "CAMBIA-ESTO: genera la tuya con  python3 -c 'import secrets;print(secrets.token_hex(32))'"
+  limiter: false          # sin rate-limit: es de uso personal en local
+  image_proxy: false
+
+search:
+  # SIN esto, la API JSON devuelve 403. Es la línea clave de todo el montaje.
+  formats:
+    - html
+    - json
+
+ui:
+  static_use_hash: true

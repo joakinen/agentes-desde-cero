@@ -1,0 +1,11 @@
+# Cachés de Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Datos y estado generados al ejecutar el curso
+expedientes.db
+episodios.db
+memoria_vigilante.md
+materiales*.db

@@ -1,0 +1,16 @@
+[REGISTRO DE EXPEDIENTES — NOTIFICACIÓN OFICIAL · BORRADOR]
+
+A la atención de: {responsable}
+Expediente: {codigo} — {titulo}
+Tipo: {tipo}    Fecha de apertura: {fecha_apertura}
+
+Estimado/a {responsable}:
+
+En relación con el expediente de referencia {codigo}, abierto con fecha
+{fecha_apertura}, se le notifica que figura como responsable del mismo y se le
+requiere para que informe de su estado actual y de las actuaciones pendientes.
+
+Esta comunicación es un borrador pendiente de revisión y firma. No surte efecto
+hasta su validación por el órgano competente.
+
+El/la instructor/a del registro.

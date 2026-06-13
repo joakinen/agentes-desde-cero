@@ -1,0 +1,15 @@
+# Dependencias del curso. Instala con: pip install -r requirements.txt
+# El modelo se sirve aparte con Ollama (no es un paquete pip).
+
+ollama                # cliente Python de Ollama
+requests              # HTTP (búsqueda web, leer páginas)
+ddgs                  # buscador público (DuckDuckGo) para 02_busqueda_web.py
+beautifulsoup4        # extraer el texto real de las páginas
+
+# MCP (§9)
+mcp                   # protocolo Model Context Protocol (cliente + FastMCP)
+
+# LangGraph (§10) — solo si ejecutas 09_langgraph.py
+langgraph
+langchain-ollama
+langchain-core
