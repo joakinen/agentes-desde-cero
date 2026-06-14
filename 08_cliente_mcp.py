@@ -17,6 +17,10 @@ habla con él por stdio.
 Requisitos:
   - .venv/bin/python crear_expedientes_db.py   (la BD que usa el servidor)
   - Ollama con qwen2.5:14b-instruct-q4_K_M
+
+Lo que pones en marcha: ahora las herramientas viven en un proceso aparte y el
+agente las descubre. Cómodo, pero el catálogo lo decide quien sirve ese proceso.
+Si no es tuyo, has cedido a otro la frontera de lo que tu agente puede hacer.
 """
 
 import asyncio

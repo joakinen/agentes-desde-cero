@@ -5,6 +5,10 @@ Sin dependencias externas: sqlite3 viene en la stdlib.
 Esquema genérico de un registro de expedientes administrativos (inspecciones de
 establecimientos municipales). En producción, se sustituiría esto por un
 Oracle/Postgres real; el resto del agente NO cambia.
+
+Lo que pones en marcha: aquí los datos son sintéticos; en producción serían
+personas reales. Lo que un agente de solo lectura puede llegar a consultar empieza
+en esta tabla. Qué datos personales quedan a su alcance lo decides tú, no el modelo.
 """
 
 import sqlite3

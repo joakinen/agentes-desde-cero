@@ -13,6 +13,10 @@ El flujo es SIEMPRE el mismo, da igual que la herramienta sea sumar o buscar en 
     4. El programa ejecuta la función de verdad.
     5. Se le devuelve el resultado al modelo (como un mensaje de rol 'tool').
     6. El modelo redacta la respuesta final en lenguaje natural.
+
+Lo que pones en marcha: el modelo decide, el código ejecuta. Esa frontera parece
+de juguete aquí, pero es la misma en la que mañana se discutirá quién responde de
+lo que hizo el agente.
 """
 
 import ollama

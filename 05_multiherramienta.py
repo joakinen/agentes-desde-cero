@@ -12,6 +12,10 @@ Herramientas:
   - fecha_y_hora()      -> fecha/hora del sistema, sin argumentos
 
 Requisito: SearXNG levantado ->  cd searxng && docker compose up -d
+
+Lo que pones en marcha: con varias herramientas, el modelo elige. Pero el menú
+entre el que elige lo escribes tú. Lo que no está en el catálogo, el agente no
+puede ni planteárselo.
 """
 
 import ast

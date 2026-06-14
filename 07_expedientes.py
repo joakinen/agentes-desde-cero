@@ -13,6 +13,11 @@ código garantiza.
 Requisitos:
   - .venv/bin/python crear_expedientes_db.py   (crea la BD de demo)
   - Ollama corriendo con qwen2.5:14b-instruct-q4_K_M
+
+Lo que pones en marcha: al no dejar que el modelo escriba SQL y exponer
+solo consultas acotadas, decides de antemano qué puede y qué no puede preguntar.
+Ese catálogo no es una API: es la jurisdicción que le concedes. Cada herramienta
+que NO le das es tan política como cada una que le das.
 """
 
 import json
@@ -45,6 +50,7 @@ def _conectar():
 def buscar_expedientes(estado: str = None, tipo: str = None,
                        anio: int = None, responsable: str = None,
                        limite: int = 10) -> str:
+    # El modelo nunca escribe este SQL: tú fijas el QUÉ (los filtros); el CÓMO lo controla el código.
     sql = "SELECT codigo, titulo, tipo, estado, fecha_apertura, responsable, instalacion FROM expedientes WHERE 1=1"
     params = []
     if estado:

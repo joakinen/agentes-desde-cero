@@ -10,13 +10,17 @@ Cómo se "entera de lo que no sabe":
   El modelo fue entrenado con fecha de corte. Si le preguntas algo posterior
   o muy específico, no lo sabe -> se describe una herramienta de búsqueda y él
   decide llamarla. Se le devuelven los resultados y responde basándose en ellos.
+
+Lo que pones en marcha: en cuanto le das una herramienta, el agente deja de
+responder de memoria y actúa en el mundo (aquí, sale a internet). Decidir qué
+herramientas existen es decidir hasta dónde llega su brazo.
 """
 
 import ollama
 from ddgs import DDGS
 
-# Generalista razona mejor CUÁNDO buscar. Puede cambiarse a "qwen2.5-coder:14b-instruct-q4_K_M"
-# si las preguntas son técnicas/de código.
+# Generalista: razona mejor CUÁNDO buscar. Para un agente NO uses un modelo *coder*
+# (enruta peor cuándo y qué herramienta usar), aunque escriba mejor código.
 MODELO = "qwen2.5:14b-instruct-q4_K_M"
 
 

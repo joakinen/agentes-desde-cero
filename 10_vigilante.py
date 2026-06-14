@@ -36,6 +36,12 @@ Para envolverlo en un scheduler básico (ejemplo):
 Requisitos:
   - .venv/bin/python crear_expedientes_db.py    (crea la BD de demo)
   - Ollama corriendo con qwen2.5:14b-instruct-q4_K_M
+
+Lo que pones en marcha: este agente arranca solo y persigue una meta
+que él mismo descompone. Lo que impide que haga daño no es que se porte bien: es
+que su catálogo es de SOLO LECTURA y, por construcción, no puede borrar ni enviar.
+Esa imposibilidad la decides tú. El día que le añadas una herramienta de
+escritura, alguien tendrá que poder deshacer lo que decida.
 """
 
 import ast
@@ -43,6 +49,7 @@ import json
 import operator
 import re
 import sqlite3
+import sys
 from datetime import datetime
 from pathlib import Path
 
@@ -197,7 +204,7 @@ def llamadas_fugadas_en_texto(contenido: str):
     return out
 
 
-def vigilar(umbral_dias: int = 180, max_turnos: int = 12):
+def vigilar(umbral_dias: int = 180, max_turnos: int = 12):  # criterio de parada de un agente que nadie supervisa: lo fijas tú
     """Una ejecución completa del vigilante: consulta, calcula, propone borrador.
 
     No hay 'pregunta' del usuario: el disparador es la propia META, declarada
@@ -224,6 +231,9 @@ def vigilar(umbral_dias: int = 180, max_turnos: int = 12):
             print("\n--- BORRADOR DE AVISO (para revisión humana) ---\n")
             print(r.message.content)
             print("\n--- fin del borrador ---\n")
+            print("[nota] Has ejecutado un agente autónomo. Solo ha leído, por "
+                  "diseño. El día que le des una herramienta de escritura, alguien "
+                  "tendrá que poder deshacer lo que decida.", file=sys.stderr)
             return r.message.content
         for nombre, args in pend:
             print(f"   --> {nombre}({dict(args)})")

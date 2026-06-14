@@ -25,6 +25,10 @@ boilerplate y da gratis persistencia, streaming, human-in-the-loop...
 Requisitos:
   - .venv/bin/python crear_expedientes_db.py
   - Ollama con qwen2.5:14b-instruct-q4_K_M
+
+Lo que pones en marcha: el framework te ahorra escribir el bucle, pero también te
+lo oculta. Lo que no ves no lo auditas. Comodidad y transparencia tiran en
+sentidos opuestos; elige sabiendo qué cedes.
 """
 
 import json

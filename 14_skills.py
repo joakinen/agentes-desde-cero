@@ -57,6 +57,11 @@ Requisitos:
   - .venv/bin/python crear_expedientes_db.py   (crea la BD de demo)
   - Ollama corriendo con qwen2.5:14b-instruct-q4_K_M
   - la carpeta skills/ junto a este fichero
+
+Lo que pones en marcha: una skill no es un dato, son instrucciones que el agente
+ejecuta. Elegirla por su descripción es frágil; cargar una de origen no fiable es
+dejar que un texto ajeno tome el mando. Quién puede publicar skills es la pregunta
+del catálogo, subida de nivel.
 """
 
 import importlib

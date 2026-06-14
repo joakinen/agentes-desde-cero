@@ -45,6 +45,11 @@ Lo que ESTE script DEJA FUERA (lo recoge la 13, memoria EPISÓDICA):
 Requisitos:
   - .venv/bin/python crear_expedientes_db.py    (crea la BD de demo)
   - Ollama corriendo con qwen2.5:14b-instruct-q4_K_M
+
+Lo que pones en marcha: a partir de aquí el agente recuerda entre ejecuciones. Lo
+que se escribe una vez condiciona TODAS las decisiones futuras. Quién puede
+escribir en esa memoria, y con qué procedencia, es una decisión de gobierno, no de
+implementación.
 """
 
 import importlib
@@ -190,6 +195,10 @@ def vigilar(umbral_dias: int = 180, nota_operador: str = None, max_turnos: int =
             print("\n--- BORRADOR DE AVISO (para revisión humana) ---\n")
             print(r.message.content)
             print("\n--- fin del borrador ---\n")
+            import sys
+            print("[nota] Has ejecutado un agente autónomo y con memoria: lo que "
+                  "recuerde ahora condicionará sus próximas decisiones. Revisa qué "
+                  "guarda, no solo qué propone.", file=sys.stderr)
             return r.message.content
         for nombre, args in pend:
             print(f"   --> {nombre}({dict(args)})")

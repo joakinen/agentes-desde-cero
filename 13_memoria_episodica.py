@@ -55,6 +55,10 @@ Lo que ESTE script DEJA FUERA (además de lo adversarial de arriba):
 Requisitos:
   - .venv/bin/python crear_expedientes_db.py    (crea la BD de demo)
   - Ollama corriendo con qwen2.5:14b-instruct-q4_K_M
+
+Lo que pones en marcha: el agente destila qué merece recordarse de cada ejecución;
+es decir, decide su propia versión de los hechos. Quien controla qué se recuerda y
+qué se olvida controla lo que el agente será mañana.
 """
 
 import importlib
@@ -290,6 +294,10 @@ def vigilar(umbral_dias: int = 90, nota_operador: str = None, max_turnos: int = 
             print("\n--- BORRADOR DE AVISO (para revisión humana) ---\n")
             print(borrador)
             print("\n--- fin del borrador ---")
+            import sys
+            print("[nota] Este agente destila y guarda qué 'aprendió' de esta "
+                  "ejecución: decide su propia versión de los hechos. Quien controla "
+                  "qué se recuerda controla lo que hará mañana.", file=sys.stderr)
             break
         for nombre, args in pend:
             print(f"   --> {nombre}({dict(args)})")

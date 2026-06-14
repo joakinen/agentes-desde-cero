@@ -11,6 +11,10 @@ inconsistente, porque no hay un disparador claro que las distinga.
 Cada herramienta marca su resultado con [origen: NOMBRE] para ver cuál usó.
 
 Requisito: SearXNG levantado ->  cd searxng && docker compose up -d
+
+Lo que pones en marcha: descripciones que se pisan no solo confunden al modelo;
+vuelven su elección imposible de justificar. Un agente cuyo porqué no se puede
+reconstruir es un agente que no se puede gobernar.
 """
 
 import json

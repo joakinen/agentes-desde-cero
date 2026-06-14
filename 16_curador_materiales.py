@@ -62,6 +62,10 @@ Requisitos:
   - sitio construido en web/site/ (para las anclas reales): ../.venv/bin/python web/build.py
   - SearXNG opcional para buscar_web (cd searxng && docker compose up -d); si no
     está, la herramienta degrada con un mensaje y el curador sigue.
+
+Lo que pones en marcha: un agente autónomo que emite juicio (qué entra, qué
+contradice al curso) sobre una página real. Solo lee y deja un borrador; la firma
+es humana, a propósito. Quitar esa puerta es fácil de teclear y difícil de deshacer.
 """
 
 import html
@@ -303,6 +307,10 @@ def curar(candidato: dict, max_turnos: int = 12):
             print("\n--- BORRADOR DE ENTRADA (para revisión humana) ---\n")
             print(r.message.content)
             print("\n--- fin del borrador · pégalo en materiales.md tras revisarlo ---\n")
+            import sys
+            print("[nota] Un agente autónomo acaba de emitir un juicio sobre tu "
+                  "página. Es solo un borrador: la firma sigue siendo tuya. Esa "
+                  "puerta humana es el único freno; no la automatices.", file=sys.stderr)
             return r.message.content
         for nombre, args in pend:
             print(f"   --> {nombre}({dict(args)})")

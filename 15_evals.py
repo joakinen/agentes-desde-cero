@@ -1,5 +1,5 @@
 """
-11 - Evaluar antes de creer: harness mínimo de evals.
+15 - Evaluar antes de creer: harness mínimo de evals.
 
 Hasta aquí el curso construye agentes. Este script añade la pieza que separa
 una demo de algo que un humano puede SUPERVISAR: un arnés (harness) que ejecuta el
@@ -23,6 +23,11 @@ Agente bajo prueba: 05_multiherramienta.py.
 
 Requisitos:
   - Ollama corriendo con qwen2.5:14b-instruct-q4_K_M
+
+Lo que pones en marcha: un eval decide qué cuenta como "suficientemente bueno". Si
+la rúbrica la escribe quien hizo el agente, los sesgos se refuerzan en vez de
+cancelarse; y un juez que no entiende la rúbrica no juzga, aplaude. ¿Quién vigila
+al que vigila?
 """
 
 import importlib

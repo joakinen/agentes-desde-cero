@@ -9,10 +9,15 @@ Mejoras sobre el 03:
         una página. Así el modelo no depende de los títulos sueltos de la
         búsqueda; busca -> elige la mejor fuente -> la lee entera -> responde.
 
-Modelo: qwen2.5-coder:14b-instruct-q4_K_M (~9 GB -> cabe entero en la GPU de
+Modelo: qwen2.5:14b-instruct-q4_K_M (~9 GB -> cabe entero en la GPU de
 un M4 Pro de 24 GB, sin volcado a CPU, inferencia rápida).
 
 Requisito: SearXNG levantado ->  cd searxng && docker compose up -d
+
+Lo que pones en marcha: este bucle cede al modelo el control del flujo
+(qué herramienta usar y cuándo parar). 'max_turnos' es donde TÚ, no el modelo,
+fijas el criterio de parada. Quién detiene el sistema, el humano o su propia
+lógica, es una decisión ética escrita en una línea, no solo un detalle técnico.
 """
 
 import json
@@ -128,7 +133,7 @@ def llamadas_fugadas_en_texto(contenido: str):
     return llamadas
 
 
-def responder(pregunta: str, max_turnos: int = 8):
+def responder(pregunta: str, max_turnos: int = 8):  # el criterio de parada lo fijas tú aquí, no el modelo
     messages = [
         {"role": "system", "content": SYSTEM},
         {"role": "user", "content": pregunta},

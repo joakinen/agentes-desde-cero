@@ -36,6 +36,11 @@ Cron (macOS/Linux). Edita el modelo y SearXNG deben estar levantados:
 
 Requisitos: los mismos que 16_curador_materiales.py (Ollama + qwen2.5:14b;
 SearXNG opcional pero necesario para las búsquedas permanentes).
+
+Lo que pones en marcha: un agente que actúa sin que nadie esté mirando, en bucle,
+disparado por un cron. La separación en dos mitades (la máquina propone, una
+persona publica) es el único freno. Si juntas las mitades, automatizas también la
+falta de responsable.
 """
 
 import importlib
@@ -228,6 +233,10 @@ def ejecutar():
     print("Revísalos, mueve lo aprobado a web/content/materiales.md y publica con")
     print("   cd web && ./publicar_materiales.sh")
     print('#'*70)
+    import sys
+    print("[nota] Esto se ejecutó sin nadie mirando. Que nada llegue a la web sin "
+          "tu visto bueno no lo garantiza el cron: lo garantiza que estas dos "
+          "mitades sigan separadas.", file=sys.stderr)
 
 
 if __name__ == "__main__":

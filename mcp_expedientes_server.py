@@ -14,6 +14,10 @@ de cada función. Compáralo con el TOOLS escrito a mano de 07.
 
 Este servidor no se ejecuta directamente: lo lanza el cliente (08_cliente_mcp.py)
 como subproceso y habla con él por stdin/stdout (transporte stdio).
+
+Lo que pones en marcha: este servidor ES el catálogo. Cualquier agente, lo monte
+quien lo monte, solo podrá hacer lo que estas funciones permitan. Gobiernas en la
+capa de herramientas, no en la de quién construye el agente.
 """
 
 import sqlite3
@@ -44,6 +48,7 @@ def buscar_expedientes(
     """Busca expedientes en la base de datos aplicando filtros opcionales
     (estado, tipo, año de apertura, responsable). Devuelve una lista resumida.
     Úsala para preguntas como 'expedientes abiertos de 2025' o 'inspecciones de Marta'."""
+    # El modelo nunca escribe este SQL: aquí, en el servidor, fijas tú el QUÉ y el CÓMO.
     sql = ("SELECT codigo, titulo, tipo, estado, fecha_apertura, responsable, "
            "instalacion FROM expedientes WHERE 1=1")
     params = []

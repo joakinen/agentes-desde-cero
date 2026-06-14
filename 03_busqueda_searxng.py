@@ -9,6 +9,10 @@ Solo cambia el CUERPO de la herramienta. Hoy SearXNG; mañana podría ser una
 base de datos de expedientes o cualquier API interna. El patrón es el mismo.
 
 Requisito: SearXNG levantado ->  cd searxng && docker compose up -d
+
+Lo que pones en marcha: cambiar DuckDuckGo por un SearXNG local no es un detalle
+técnico. Decide quién ve lo que tu agente pregunta. La misma línea que elige el
+buscador elige a quién entregas tus consultas.
 """
 
 import requests
