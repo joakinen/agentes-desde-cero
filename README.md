@@ -227,7 +227,7 @@ responde con el resultado. Si lo ves, el setup está completo.
 | `05_multiherramienta.py` | §5 | ¿Elige bien con 4 herramientas? |
 | `06_solapadas.py` | §7 | Contraexperimento: descripciones que se pisan |
 | `07_expedientes.py` | §8 | Herramienta sobre una base de datos (sin que el modelo escriba SQL) |
-| `mcp_expedientes_server.py` + `08_cliente_mcp.py` | §9 | La misma herramienta, ahora por MCP |
+| `08_servidor_mcp.py` + `08_cliente_mcp.py` | §9 | La misma herramienta, ahora por MCP |
 | `09_langgraph.py` | §10 | El mismo bucle, expresado como grafo con LangGraph |
 | `10_vigilante.py` | §15 | Del reactivo al autónomo: el vigilante de expedientes |
 | `12_memoria_vigilante.py` | §16 | Memoria semántica (un fichero que se inyecta) |

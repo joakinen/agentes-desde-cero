@@ -34,7 +34,7 @@ from mcp import ClientSession, StdioServerParameters
 from mcp.client.stdio import stdio_client
 
 MODELO = "qwen2.5:14b-instruct-q4_K_M"
-SERVER = Path(__file__).parent / "mcp_expedientes_server.py"
+SERVER = Path(__file__).parent / "08_servidor_mcp.py"
 
 SYSTEM = (
     "Eres un asistente del registro de expedientes. Responde SOLO con datos "
