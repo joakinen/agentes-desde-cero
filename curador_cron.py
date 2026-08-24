@@ -25,9 +25,10 @@ Deduplicación (antes de gastar tokens):
   - se descarta toda URL que ya aparezca en materiales.md
   - se descarta toda URL ya registrada en candidatos_procesados.json
 
-Cron (macOS/Linux). Edita el modelo y SearXNG deben estar levantados:
+Cron (macOS/Linux). Ajusta la ruta a tu proyecto; el modelo y SearXNG tienen que
+estar levantados:
   # cada lunes a las 9:00 -> genera borradores y los deja para tu revisión
-  0 9 * * 1  cd /Users/jherrero/Code/creative_codeworks_com && \
+  0 9 * * 1  cd /ruta/a/tu/proyecto && \
              .venv/bin/python curador_cron.py >> borradores_materiales/cron.log 2>&1
 
   En un portátil, Ollama y SearXNG no siempre están arriba: el script degrada
