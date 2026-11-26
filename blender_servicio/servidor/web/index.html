@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blender como servicio</title>
+<style>
+  :root {
+    --fondo: #f5f5f4; --panel: #ffffff; --texto: #1c1917; --suave: #78716c;
+    --borde: #e7e5e4; --acento: #ea7600; --acento-texto: #ffffff;
+    --ok: #15803d; --error: #b91c1c; --espera: #a16207;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --fondo: #1c1917; --panel: #292524; --texto: #f5f5f4; --suave: #a8a29e;
+      --borde: #44403c; --acento: #f59e0b; --acento-texto: #1c1917;
+      --ok: #4ade80; --error: #f87171; --espera: #facc15;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--fondo); color: var(--texto);
+         font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 960px; margin: 0 auto; padding: 24px 16px 64px; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  h2 { font-size: 16px; margin: 0 0 12px; }
+  .sub { color: var(--suave); margin: 0 0 24px; }
+  .panel { background: var(--panel); border: 1px solid var(--borde); border-radius: 10px;
+           padding: 16px; margin-bottom: 16px; }
+  label { display: block; font-size: 13px; color: var(--suave); margin-bottom: 4px; }
+  input[type=text], input[type=password], input[type=number], select {
+    width: 100%; padding: 8px 10px; border: 1px solid var(--borde); border-radius: 6px;
+    background: var(--fondo); color: var(--texto); font: inherit; }
+  input[type=file] { font: inherit; max-width: 100%; }
+  .fila { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); margin: 12px 0; }
+  .casillas { display: flex; gap: 20px; flex-wrap: wrap; margin: 12px 0; }
+  .casillas label { display: flex; align-items: center; gap: 6px; color: var(--texto); font-size: 15px; margin: 0; }
+  button, .boton { appearance: none; border: 1px solid var(--borde); background: var(--panel); color: var(--texto);
+           padding: 7px 14px; border-radius: 6px; font: inherit; cursor: pointer; text-decoration: none; display: inline-block; }
+  button.principal { background: var(--acento); border-color: var(--acento); color: var(--acento-texto); font-weight: 600; }
+  button:disabled { opacity: .5; cursor: default; }
+  .token { display: flex; gap: 8px; align-items: end; }
+  .token > div { flex: 1; }
+  .aviso { color: var(--error); font-size: 14px; min-height: 1.5em; margin: 8px 0 0; }
+  .trabajos { display: grid; gap: 12px; }
+  .trabajo { display: grid; grid-template-columns: 200px 1fr; gap: 16px; }
+  @media (max-width: 560px) { .trabajo { grid-template-columns: 1fr; } }
+  .miniatura { width: 100%; aspect-ratio: 16/10; background: var(--fondo); border-radius: 6px;
+               display: flex; align-items: center; justify-content: center; color: var(--suave);
+               font-size: 13px; overflow: hidden; }
+  .miniatura img { width: 100%; height: 100%; object-fit: contain; cursor: zoom-in; }
+  .cabecera { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .id { font-family: ui-monospace, monospace; font-size: 13px; color: var(--suave); }
+  .chips { display: flex; gap: 6px; flex-wrap: wrap; margin: 6px 0; }
+  .chip { font-size: 12px; padding: 2px 8px; border-radius: 99px; border: 1px solid currentColor; }
+  .listo, .enviada, .imprimiendo, .terminada { color: var(--ok); }
+  .error { color: var(--error); }
+  .en_cola, .procesando, .pendiente, .enviando { color: var(--espera); }
+  .detalle { font-size: 14px; color: var(--suave); word-break: break-word; margin: 4px 0 8px; }
+  .acciones { display: flex; gap: 8px; flex-wrap: wrap; }
+  .vacio { color: var(--suave); text-align: center; padding: 24px; }
+  dialog { border: none; padding: 0; background: transparent; max-width: 95vw; }
+  dialog img { max-width: 95vw; max-height: 90vh; border-radius: 8px; display: block; }
+  dialog::backdrop { background: rgba(0,0,0,.7); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Blender como servicio</h1>
+  <p class="sub">Sube un modelo, míralo renderizado y mándalo a la impresora.</p>
+
+  <section class="panel">
+    <div class="token">
+      <div>
+        <label for="token">Token de acceso (API_TOKEN)</label>
+        <input id="token" type="password" autocomplete="current-password" placeholder="Pega aquí tu token">
+      </div>
+      <button id="guardar-token">Guardar</button>
+    </div>
+    <p class="aviso" id="aviso-token"></p>
+  </section>
+
+  <section class="panel">
+    <h2>Nuevo trabajo</h2>
+    <form id="formulario">
+      <label for="archivo">Modelo: .blend, .stl, .obj, .glb, .gltf o .ply</label>
+      <input id="archivo" name="archivo" type="file" accept=".blend,.stl,.obj,.glb,.gltf,.ply" required>
+      <div class="casillas">
+        <label><input type="checkbox" name="render" checked> Renderizar</label>
+        <label><input type="checkbox" name="imprimir"> Preparar para imprimir (G-code)</label>
+      </div>
+      <div class="fila">
+        <div><label for="ancho">Ancho (px)</label><input id="ancho" name="ancho" type="number" value="1280" min="16" max="7680"></div>
+        <div><label for="alto">Alto (px)</label><input id="alto" name="alto" type="number" value="720" min="16" max="4320"></div>
+        <div><label for="muestras">Muestras</label><input id="muestras" name="muestras" type="number" value="32" min="1" max="4096"></div>
+        <div><label for="objeto">Objeto a imprimir (opcional)</label><input id="objeto" name="objeto" type="text" placeholder="Todas las mallas"></div>
+      </div>
+      <button class="principal" type="submit" id="enviar">Enviar</button>
+      <p class="aviso" id="aviso-form"></p>
+    </form>
+  </section>
+
+  <section>
+    <h2>Trabajos</h2>
+    <div class="trabajos" id="trabajos"><div class="panel vacio">Introduce tu token para ver los trabajos.</div></div>
+  </section>
+</main>
+
+<dialog id="visor"><img alt="Render a tamaño completo"></dialog>
+
+<script>
+const $ = (s) => document.querySelector(s);
+const ESTADOS = {
+  en_cola: "En cola", procesando: "Procesando", listo: "Listo", error: "Error",
+  no: "", pendiente: "Esperando al agente", enviando: "Enviando a la impresora",
+  enviada: "En la impresora (sin iniciar)", imprimiendo: "Imprimiendo", terminada: "Impresa",
+};
+const miniaturas = new Map();   // id -> objectURL del render (se descarga con token, no con <img src>)
+let token = "";
+try { token = localStorage.getItem("blender_token") || ""; } catch {}
+$("#token").value = token;
+
+async function api(ruta, opciones = {}) {
+  const r = await fetch(ruta, { ...opciones, headers: { ...(opciones.headers || {}), Authorization: `Bearer ${token}` } });
+  if (r.status === 401) { $("#aviso-token").textContent = "Token incorrecto."; throw new Error("401"); }
+  if (!r.ok) {
+    let msg = `Error ${r.status}`;
+    try { const d = await r.json(); msg = typeof d.detail === "string" ? d.detail : JSON.stringify(d.detail); } catch {}
+    throw new Error(msg);
+  }
+  return r;
+}
+
+$("#guardar-token").onclick = () => {
+  token = $("#token").value.trim();
+  try { localStorage.setItem("blender_token", token); } catch {}
+  $("#aviso-token").textContent = "";
+  refrescar();
+};
+
+$("#formulario").onsubmit = async (e) => {
+  e.preventDefault();
+  const f = e.target, datos = new FormData(f);
+  datos.set("render", f.render.checked);
+  datos.set("imprimir", f.imprimir.checked);
+  if (!f.objeto.value.trim()) datos.delete("objeto");
+  $("#aviso-form").textContent = "";
+  $("#enviar").disabled = true;
+  try {
+    await api("/trabajos", { method: "POST", body: datos });
+    f.archivo.value = "";
+    refrescar();
+  } catch (err) {
+    if (err.message !== "401") $("#aviso-form").textContent = err.message;
+  } finally {
+    $("#enviar").disabled = false;
+  }
+};
+
+async function descargar(id, nombre) {
+  const r = await api(`/trabajos/${id}/archivos/${nombre}`);
+  const url = URL.createObjectURL(await r.blob());
+  const a = Object.assign(document.createElement("a"), { href: url, download: `${id}_${nombre}` });
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+async function imprimir(id) {
+  try { await api(`/trabajos/${id}/imprimir`, { method: "POST" }); refrescar(); }
+  catch (err) { alert(err.message); }
+}
+
+async function miniatura(t, caja) {
+  if (!t.archivos.includes("render.png")) {
+    caja.textContent = t.opciones.render
+      ? (t.estado === "error" ? "Sin render" : "Renderizando…") : "Sin render";
+    return;
+  }
+  if (!miniaturas.has(t.id)) {
+    const r = await api(`/trabajos/${t.id}/archivos/render.png`);
+    miniaturas.set(t.id, URL.createObjectURL(await r.blob()));
+  }
+  const img = document.createElement("img");
+  img.src = miniaturas.get(t.id);
+  img.alt = `Render del trabajo ${t.id}`;
+  img.onclick = () => { $("#visor img").src = img.src; $("#visor").showModal(); };
+  caja.replaceChildren(img);
+}
+$("#visor").onclick = () => $("#visor").close();
+
+function chip(estado) {
+  const s = document.createElement("span");
+  s.className = `chip ${estado}`;
+  s.textContent = ESTADOS[estado] ?? estado;
+  return s;
+}
+
+function boton(texto, accion) {
+  const b = document.createElement("button");
+  b.textContent = texto;
+  b.onclick = accion;
+  return b;
+}
+
+function tarjeta(t) {
+  const el = document.createElement("article");
+  el.className = "panel trabajo";
+  const caja = document.createElement("div");
+  caja.className = "miniatura";
+  miniatura(t, caja).catch(() => { caja.textContent = "No se pudo cargar"; });
+
+  const info = document.createElement("div");
+  const cab = document.createElement("div");
+  cab.className = "cabecera";
+  const titulo = document.createElement("strong");
+  titulo.textContent = t.archivo.replace("entrada", "Modelo");
+  const id = document.createElement("span");
+  id.className = "id";
+  id.textContent = `${t.id} · ${new Date(t.creado * 1000).toLocaleString()}`;
+  cab.append(titulo, id);
+
+  const chips = document.createElement("div");
+  chips.className = "chips";
+  chips.append(chip(t.estado));
+  if (t.impresion !== "no") chips.append(chip(t.impresion));
+
+  const det = document.createElement("p");
+  det.className = "detalle";
+  det.textContent = t.detalle || "";
+
+  const acc = document.createElement("div");
+  acc.className = "acciones";
+  if (t.archivos.includes("render.png")) acc.append(boton("Descargar render", () => descargar(t.id, "render.png")));
+  if (t.archivos.includes("modelo.stl")) acc.append(boton("STL", () => descargar(t.id, "modelo.stl")));
+  if (t.archivos.includes("modelo.gcode")) {
+    acc.append(boton("G-code", () => descargar(t.id, "modelo.gcode")));
+    if (!["pendiente", "enviando"].includes(t.impresion)) {
+      const b = boton(t.impresion === "no" ? "Imprimir" : "Imprimir otra vez", () => imprimir(t.id));
+      b.className = "principal";
+      acc.append(b);
+    }
+  }
+  for (const log of ["blender.log", "slicer.log"])
+    if (t.estado === "error" && t.archivos.includes(log)) acc.append(boton(log, () => descargar(t.id, log)));
+
+  info.append(cab, chips, det, acc);
+  el.append(caja, info);
+  return el;
+}
+
+let firmaAnterior = "";
+async function refrescar() {
+  if (!token) return;
+  try {
+    const trabajos = await (await api("/trabajos?limite=30")).json();
+    $("#aviso-token").textContent = "";
+    // Solo repintamos si algo cambió, para no parpadear cada pocos segundos.
+    const firma = JSON.stringify(trabajos.map((t) => [t.id, t.estado, t.impresion, t.detalle, t.archivos.length]));
+    if (firma === firmaAnterior) return;
+    firmaAnterior = firma;
+    const lista = $("#trabajos");
+    if (!trabajos.length) {
+      lista.innerHTML = '<div class="panel vacio">Aún no hay trabajos.</div>';
+      return;
+    }
+    lista.replaceChildren(...trabajos.map(tarjeta));
+  } catch (err) {
+    if (err.message !== "401") $("#aviso-token").textContent = `No se pudo contactar con el servidor: ${err.message}`;
+  }
+}
+
+refrescar();
+setInterval(refrescar, 3000);
+</script>
+</body>
+</html>

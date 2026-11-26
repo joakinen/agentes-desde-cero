@@ -20,6 +20,8 @@ from pydantic import BaseModel
 
 import db
 
+WEB = os.path.join(os.path.dirname(os.path.abspath(__file__)), "web", "index.html")
+
 API_TOKEN = os.environ.get("API_TOKEN", "")
 AGENTE_TOKEN = os.environ.get("AGENTE_TOKEN", "")
 MAX_MB = int(os.environ.get("MAX_MB", "200"))
@@ -151,6 +153,12 @@ def informar_estado(id_trabajo: str, estado: EstadoImpresion):
     _trabajo_o_404(id_trabajo)
     db.actualizar(id_trabajo, impresion=estado.impresion, detalle=estado.detalle)
     return db.obtener(id_trabajo)
+
+
+@app.get("/", include_in_schema=False)
+def pagina_web():
+    """Página web sencilla. Es pública; los datos se piden con el token desde el navegador."""
+    return FileResponse(WEB, media_type="text/html")
 
 
 @app.get("/salud")

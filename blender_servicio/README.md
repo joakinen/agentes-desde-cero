@@ -29,6 +29,7 @@ La impresora no está expuesta a internet: el agente local solo hace peticiones
 | Archivo | Qué hace |
 |---|---|
 | `servidor/app.py` | API REST. Solo encola y sirve archivos; no ejecuta Blender. |
+| `servidor/web/index.html` | Página web (un solo archivo, sin dependencias) que usa la API. |
 | `servidor/worker.py` | Saca trabajos de la cola: Blender (render + STL) y PrusaSlicer (G-code). |
 | `servidor/blender/procesar.py` | Script que corre **dentro** de Blender. Si subes una malla suelta, monta cámara y luz solas. |
 | `servidor/perfiles/generico_pla.ini` | Perfil del slicer (cama 220×220, boquilla 0.4, PLA). Cámbialo por el de tu impresora. |
@@ -60,6 +61,13 @@ python3 worker.py
 
 En la nube, pon delante un proxy con HTTPS (Caddy, nginx, Cloudflare Tunnel…):
 los tokens viajan en cabeceras.
+
+## Usar la página web
+
+Abre `http://servidor:8000/`, pega tu `API_TOKEN` y sube un modelo. Verás el
+render, el tiempo y el filamento estimados, y un botón **Imprimir**. La página
+se actualiza sola cada 3 segundos. El token se guarda en tu navegador, no en la
+página.
 
 ## Usar la API
 

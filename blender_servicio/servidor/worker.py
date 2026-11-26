@@ -89,7 +89,13 @@ def resumen_gcode(ruta):
                 k, _, v = linea[2:].partition(" = ")
                 if k in claves:
                     datos[claves[k]] = v.strip()
-    return ", ".join(f"{k}: {v}" for k, v in datos.items()) or None
+    partes = []
+    if "tiempo" in datos:
+        partes.append(f"Tiempo estimado: {datos['tiempo']}")
+    if "gramos" in datos:
+        metros = f" ({float(datos['mm_filamento']) / 1000:.2f} m)" if "mm_filamento" in datos else ""
+        partes.append(f"Filamento: {datos['gramos']} g{metros}")
+    return " · ".join(partes) or None
 
 
 def bucle():
