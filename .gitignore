@@ -9,3 +9,7 @@ expedientes.db
 episodios.db
 memoria_vigilante.md
 materiales*.db
+
+# Blender como servicio
+blender_servicio/.env
+blender_servicio/servidor/datos/

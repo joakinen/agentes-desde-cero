@@ -1,0 +1,23 @@
+# Servicio en la nube (o en cualquier PC): API + worker compartiendo /datos.
+#   cp .env.ejemplo .env   # y pon tus tokens
+#   docker compose up --build
+#   docker compose up --scale worker=3   # más renders en paralelo
+services:
+  api:
+    build: ./servidor
+    env_file: .env
+    ports: ["8000:8000"]
+    volumes: [datos:/datos]
+    restart: unless-stopped
+
+  worker:
+    build: ./servidor
+    command: ["python3", "worker.py"]
+    env_file: .env
+    volumes: [datos:/datos]
+    network_mode: none        # Blender no necesita red: un archivo malicioso no puede llamar a casa
+    mem_limit: 8g
+    restart: unless-stopped
+
+volumes:
+  datos:
